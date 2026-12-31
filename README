@@ -1,0 +1,196 @@
+# Stock Price Prediction Using Machine Learning
+
+## Project Overview
+
+This project uses Machine Learning to predict the estimated closing price of a stock based on its historical market data.
+
+In this project, we use **TCS (TCS.NS)** as our example stock. Historical stock data is collected from Yahoo Finance, analysed and processed using Python. A **Linear Regression** model is trained using previous trading-day information to estimate the next trading day's closing price.
+
+The main objective is to understand and implement the complete Machine Learning workflow, from data collection to prediction and evaluation.
+
+## Objectives
+
+- Collect historical stock market data.
+- Perform Exploratory Data Analysis (EDA).
+- Preprocess and prepare data for Machine Learning.
+- Train a Linear Regression model.
+- Predict the next trading day's closing price.
+- Evaluate model performance using MAE and RMSE.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| yfinance | Fetch historical stock data |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical calculations |
+| Matplotlib | Data visualization |
+| Scikit-learn | Machine Learning model |
+| Joblib | Saving and loading the trained model |
+| Git & GitHub | Version control |
+
+## Project Structure
+
+```text
+Stockprice_prediction/
+│
+├── data/
+│   └── tcs_stock_data.csv
+│
+├── src/
+│   ├── data_collection.py
+│   ├── data_analysis.py
+│   ├── preprocessing.py
+│   ├── model_training.py
+│   └── prediction.py
+│
+├── models/
+│   └── stock_model.pkl
+│
+├── results/
+│   ├── prediction_results.csv
+│   └── prediction_graph.png
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## How the Project Works
+
+### 1. Data Collection
+Historical TCS stock market data is downloaded from Yahoo Finance using the `yfinance` library.
+
+### 2. Exploratory Data Analysis
+The collected dataset is analysed to understand its structure, missing values, duplicate records, statistical information and stock price trends.
+
+### 3. Data Preprocessing
+The following features are selected:
+
+- Open
+- High
+- Low
+- Close
+- Volume
+
+Previous trading-day values are used as input features, while the current trading day's closing price is used as the target variable.
+
+The dataset is divided chronologically into:
+- 80% Training Data
+- 20% Testing Data
+
+### 4. Model Training
+A Linear Regression model from Scikit-learn is trained using the prepared dataset.
+
+The trained model is saved using Joblib so that it can be reused without retraining.
+
+### 5. Prediction and Evaluation
+The trained model predicts closing prices for the test dataset and estimates the next trading day's closing price.
+
+Model performance is evaluated using:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+
+Actual and predicted prices are also visualized using Matplotlib.
+
+## Model Results
+
+Initial evaluation results:
+
+| Evaluation Metric | Result |
+|---|---:|
+| MAE | ₹37.81 |
+| RMSE | ₹50.91 |
+
+**Example next trading session estimate:**
+
+- Latest available data date: 24 December 2026
+- Estimated closing price: ₹2,482.41
+
+*Note: These are initial experimental results. Stock price predictions are estimates and are not guaranteed to be accurate.*
+
+## Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd Stockprice_prediction
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```bash
+venv\Scripts\activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Project
+
+Execute the Python files in the following order:
+
+```bash
+python src/data_collection.py
+```
+
+```bash
+python src/data_analysis.py
+```
+
+```bash
+python src/preprocessing.py
+```
+
+```bash
+python src/model_training.py
+```
+
+```bash
+python src/prediction.py
+```
+
+After execution, the prediction results and visualization will be generated in the `results/` directory.
+
+## Future Enhancements
+
+- Implement additional algorithms such as Random Forest and XGBoost.
+- Include technical indicators such as RSI and Moving Averages.
+- Compare different Machine Learning models.
+- Improve prediction performance through feature engineering and model tuning.
+- Extend predictions to multiple stocks.
+- Develop a user-friendly interface using Streamlit.
+
+## Limitations
+
+- The current implementation uses only one stock (TCS).
+- Linear Regression may not capture complex stock market behaviour.
+- Predictions are based on historical OHLCV data.
+- External factors such as news, economic changes and market sentiment are not considered.
+
+## Disclaimer
+
+This project is developed for educational and learning purposes only. The predicted stock prices are estimates generated by a Machine Learning model and should not be considered financial advice or used as the sole basis for investment decisions.
+
+## Author
+
+Developed as a Machine Learning project using Python and Scikit-learn.
